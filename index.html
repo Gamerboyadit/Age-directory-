@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <title>AI Face Scanner V3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>AI FACE SCANNER</h1>
+      <p class="subtitle">Multi-frame face analysis</p>
+    </header>
+
+    <div class="camera">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div class="scan-line" id="scanLine"></div>
+    </div>
+
+    <p id="status" role="status">Loading AI models…</p>
+    <p class="progress" id="progress"></p>
+
+    <div class="actions">
+      <button id="startBtn" disabled>Start camera</button>
+      <button id="switchBtn" disabled>↻ Back camera</button>
+    </div>
+    <div class="actions secondary-actions">
+      <button id="brightnessBtn" disabled>☀️ Auto brightness: OFF</button>
+      <button id="scanBtn" disabled>Scan 10 frames</button>
+    </div>
+
+    <section class="results" aria-live="polite">
+      <h2>FACE ANALYSIS</h2>
+      <p>Smoothed AI age estimate: <strong id="age">—</strong></p>
+      <p>Frame-to-frame estimate spread: <strong id="spread">—</strong></p>
+      <p>Face shape: <strong id="shape">—</strong></p>
+      <p>Face proportions: <strong id="ratio">—</strong></p>
+      <p>Eye spacing ratio: <strong id="eyes">—</strong></p>
+      <p>Facial landmarks: <strong id="landmarks">—</strong></p>
+      <p>Face detection: <strong id="detection">Waiting</strong></p>
+    </section>
+
+    <section class="results height-card">
+      <h2>HEIGHT</h2>
+      <p class="height-warning">
+        A single camera view cannot reliably measure real height. Enter a measured
+        value below if you want to keep it with this scan.
+      </p>
+      <label for="heightInput">Measured height (cm)</label>
+      <div class="height-entry">
+        <input id="heightInput" type="number" min="50" max="250" placeholder="e.g. 165">
+        <button id="saveHeightBtn">Save</button>
+      </div>
+      <p>Your entered height: <strong id="heightResult">—</strong></p>
+    </section>
+
+    <p class="note">
+      Important: combining 10 frames can reduce random fluctuations, but it cannot
+      make facial age prediction a reliable or exact way to learn someone's real age.
+      Results are estimates, not identity or age verification. Video is processed
+      in your browser and is not saved by this page.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
